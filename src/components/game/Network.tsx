@@ -29,6 +29,8 @@ import {
 } from "./beachBalls";
 import { applyBerrySync, applyBerryUpdate } from "./berryPlots";
 import { isBattleUiHeld } from "../ux/game/battle/battleUiHold";
+import { localizeServerMessage } from "../../i18n/serverMessages";
+import { getActiveLanguage, translate } from "../../i18n";
 
 const AUTH_TOKEN_STORAGE_KEY = "client-poke.io.auth.token";
 
@@ -329,7 +331,7 @@ const Network = () => {
 
         const handleBattleError = (data:any) => {
             toast({
-                title: data?.message ?? "Battle action failed.",
+                title: data?.message ? localizeServerMessage(data.message) : translate("battle.actionFailed", getActiveLanguage()),
                 status: "warning",
                 duration: 3000,
                 isClosable: true,
@@ -511,7 +513,7 @@ const Network = () => {
                 return;
             }
             toast({
-                title: data.message,
+                title: localizeServerMessage(data.message),
                 status: "warning",
                 duration: 3000,
                 isClosable: true,

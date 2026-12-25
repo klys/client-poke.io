@@ -5,7 +5,8 @@
  * 'auto' (default) follows the system/browser language — Spanish when
  * navigator.language starts with "es", English otherwise. Server-authored
  * content (event dialog text, item names/descriptions) arrives already
- * localized from the game data and is not translated here.
+ * localized from the game data and is not translated here. Sentences written
+ * by the server code itself go through localizeServerMessage().
  *
  * Usage in components:
  *   const t = useT();            // re-renders on language change
@@ -231,6 +232,11 @@ const STRINGS: Record<string, Entry> = {
     en: "This item can't be used right now.",
     es: 'Este objeto no se puede usar ahora mismo.',
   },
+  'battle.logTitle': { en: 'BATTLE LOG', es: 'REGISTRO DE BATALLA' },
+  'battle.close': { en: 'Close', es: 'Cerrar' },
+  'battle.waiting': { en: 'Waiting for the other trainer...', es: 'Esperando al otro entrenador...' },
+  'battle.whatWillDo': { en: 'What will {name} do?', es: '¿Qué hará {name}?' },
+  'battle.actionFailed': { en: 'Battle action failed.', es: 'La acción de combate falló.' },
   'battle.useOn': { en: 'Use {name} on:', es: 'Usar {name} en:' },
   'battle.chooseNext': { en: 'Choose your next Venomon:', es: 'Elige tu próximo Venomon:' },
   'battle.result': { en: 'BATTLE RESULT', es: 'RESULTADO DE LA BATALLA' },
@@ -315,6 +321,16 @@ const STRINGS: Record<string, Entry> = {
   'bag.throwAway': { en: 'Throw Away', es: 'Tirar' },
   'bag.empty': { en: 'No items in this pocket.', es: 'No hay objetos en este bolsillo.' },
   'bag.cancel': { en: 'Cancel', es: 'Cancelar' },
+  'bag.cantUse': { en: "{name} can't be used right now.", es: '{name} no se puede usar ahora mismo.' },
+  'bag.noParty': { en: 'You have no Venomon in your party.', es: 'No tienes ningún Venomon en tu equipo.' },
+  'bag.noMoves': { en: 'This Venomon knows no moves.', es: 'Este Venomon no conoce ningún movimiento.' },
+  'bag.fainted': { en: 'Fainted', es: 'Debilitado' },
+  'bag.useOn': { en: 'Use {name} on…', es: 'Usar {name} en…' },
+  'bag.chooseMove': { en: 'Choose a move — {name}', es: 'Elige un movimiento — {name}' },
+  'bag.throwAwayPrompt': {
+    en: 'How many {name} do you want to throw away?',
+    es: '¿Cuántas unidades de {name} quieres tirar?'
+  },
   'bag.replaceMoveTitle': { en: 'Replace a move', es: 'Reemplazar un movimiento' },
   'bag.replaceMovePrompt': {
     en: 'This Venomon already knows four moves. Choose one to forget.',

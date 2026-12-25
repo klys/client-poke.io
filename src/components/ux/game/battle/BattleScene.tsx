@@ -35,6 +35,7 @@ import { useBattleBackgroundImages, useBattleInterfaceConfig } from "./battleInt
 import { setBattleUiHold } from "./battleUiHold";
 import { useBattleEventQueue, type BattleSpriteFx } from "./useBattleEventQueue";
 import { UX_LAYER } from "../../layers";
+import { localizeServerMessage } from "../../../../i18n/serverMessages";
 
 type BattleView = "menu" | "fight" | "bag" | "bagTarget" | "pokemon";
 
@@ -378,6 +379,7 @@ function BattleLogPanel({
   rows: number;
   onClose: () => void;
 }) {
+  const t = useT();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const rowHeight = 26;
 
@@ -403,10 +405,10 @@ function BattleLogPanel({
     >
       <HStack justify="space-between" mb={1.5}>
         <Text fontSize="xs" fontWeight="900" color="teal.200" letterSpacing="0.08em">
-          BATTLE LOG
+          {t('battle.logTitle')}
         </Text>
         <Button size="xs" variant="ghost" color="white" onClick={onClose}>
-          Close
+          {t('battle.close')}
         </Button>
       </HStack>
       <Box
@@ -425,7 +427,7 @@ function BattleLogPanel({
             lineHeight={`${rowHeight}px`}
             noOfLines={1}
           >
-            {entry}
+            {localizeServerMessage(entry)}
           </Text>
         ))}
       </Box>
@@ -698,11 +700,12 @@ export default function BattleScene() {
     || playback.queueBusy
     || (!battle.canAct && !mustReplace);
   const idleMessage = battle.result
-    ?? (mustReplace
-      ? "Choose your next Venomon."
+    ? localizeServerMessage(battle.result)
+    : (mustReplace
+      ? t('battle.chooseNext')
       : battle.waitingForOpponent
-        ? "Waiting for the other trainer..."
-        : `What will ${getPokemonDisplayName(selfPokemon)} do?`);
+        ? t('battle.waiting')
+        : t('battle.whatWillDo', { name: getPokemonDisplayName(selfPokemon) }));
   const message = playback.message ?? idleMessage;
   const showCommandMenu = !playback.queueBusy && battle.status === "active" && battle.canAct;
   const enemyBallVisible = playback.catchPlayback !== null || playback.enemyCaught;
@@ -1147,7 +1150,7 @@ export default function BattleScene() {
           color="white"
         >
           <Text fontSize="xs" color="teal.200" fontWeight="900">{t('battle.result')}</Text>
-          <Text mt={2} fontSize="xl" fontWeight="900">{battle.summary.result}</Text>
+          <Text mt={2} fontSize="xl" fontWeight="900">{localizeServerMessage(battle.summary.result)}</Text>
           <SimpleGrid mt={3} columns={2} spacing={3}>
             <Box bg="whiteAlpha.100" borderRadius="8px" p={3}>
               <Text fontSize="xs" color="gray.300">{t('battle.winner')}</Text>

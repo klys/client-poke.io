@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useToast } from '@chakra-ui/react';
 import { io, type Socket } from 'socket.io-client';
 import { getPlatform } from '../platform';
+import { localizeServerMessage } from '../i18n/serverMessages';
 
 export type RolePermission =
   | 'game.access'
@@ -519,7 +520,8 @@ export const AuthProvider = (
       syncToken(null);
     };
 
-    const handleInfo = ({ message }: AuthMessagePayload) => {
+    const handleInfo = ({ message: serverMessage }: AuthMessagePayload) => {
+      const message = localizeServerMessage(serverMessage);
       setErrorMessage(null);
       setInfoMessage(message);
       toast({
@@ -531,7 +533,8 @@ export const AuthProvider = (
       });
     };
 
-    const handleError = ({ message }: AuthMessagePayload) => {
+    const handleError = ({ message: serverMessage }: AuthMessagePayload) => {
+      const message = localizeServerMessage(serverMessage);
       setInfoMessage(null);
       setErrorMessage(message);
       toast({
@@ -543,7 +546,8 @@ export const AuthProvider = (
       });
     };
 
-    const handleAccountDeleted = ({ message }: AuthMessagePayload) => {
+    const handleAccountDeleted = ({ message: serverMessage }: AuthMessagePayload) => {
+      const message = localizeServerMessage(serverMessage);
       setInfoMessage(null);
       setErrorMessage(null);
       setAuthReady(true);

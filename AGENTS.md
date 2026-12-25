@@ -79,6 +79,13 @@ npm test
 - Run `npm test` for relevant UI logic changes, but note that the current suite is minimal and includes placeholder CRA-era coverage.
 - Manual testing usually requires a working Socket.IO backend and a valid local `public/config.json`.
 
+## Server messages and language
+
+The server sends plain sentences; `src/i18n/serverMessages.ts` shows them in the
+player's language using `src/i18n/serverMessageCatalog.ts`. After adding or
+rewording a player-facing message in server-poke.io, add it to the catalog and
+run `npm run check:server-messages`, which lists the ones that are missing.
+
 ## Agent Guidelines
 
 - Prefer editing source files under `src/` and static assets/templates under `public/`.

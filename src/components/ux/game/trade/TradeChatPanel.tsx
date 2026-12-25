@@ -17,6 +17,7 @@ import { Box, Button, HStack, Input, Text, VStack } from '@chakra-ui/react';
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../../../../i18n';
 import type { TradeChatMessage } from './tradeTypes';
+import { localizeServerMessage } from '../../../../i18n/serverMessages';
 
 const MAX_INPUT_LENGTH = 300;
 
@@ -81,7 +82,7 @@ export default function TradeChatPanel({
                     ⓘ
                   </Text>
                   <Text fontSize="xs" color="cyan.200" fontStyle="italic" flex={1}>
-                    {message.text}
+                    {localizeServerMessage(message.text)}
                   </Text>
                 </HStack>
               ) : (

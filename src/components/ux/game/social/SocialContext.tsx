@@ -34,6 +34,7 @@ import type {
   SocialNotification,
   SocialPrefs
 } from './socialTypes';
+import { localizeServerMessage } from '../../../../i18n/serverMessages';
 
 const MAX_MAP_MESSAGES = 120;
 const MAX_PRIVATE_MESSAGES = 200;
@@ -465,7 +466,7 @@ export function SocialProvider({ children }: { children: ReactNode }) {
         payload: {
           id: nextNotificationId('chat-error'),
           channel: 'system',
-          text: String(data?.message ?? ''),
+          text: localizeServerMessage(String(data?.message ?? '')),
           at: new Date().toISOString()
         }
       });
@@ -478,7 +479,7 @@ export function SocialProvider({ children }: { children: ReactNode }) {
           id: nextNotificationId('friends-error'),
           kind: 'info',
           fromUsername: '',
-          text: String(data?.message ?? translate('social.genericError', language)),
+          text: localizeServerMessage(String(data?.message ?? translate('social.genericError', language)), language),
           at: Date.now()
         }
       });
@@ -519,7 +520,7 @@ export function SocialProvider({ children }: { children: ReactNode }) {
         id: `pet-${raw.id}`,
         kind: 'pet',
         fromUsername: typeof raw.petName === 'string' ? raw.petName : '',
-        text: translate('social.petAlert', getActiveLanguage(), { text: raw.text }),
+        text: translate('social.petAlert', getActiveLanguage(), { text: localizeServerMessage(raw.text) }),
         petNotificationId: raw.id,
         mapId: typeof raw.mapId === 'string' ? raw.mapId : undefined,
         at: typeof raw.at === 'number' ? raw.at : Date.now()
@@ -529,7 +530,7 @@ export function SocialProvider({ children }: { children: ReactNode }) {
       const notification = petNotification(data?.notification);
       if (!notification) return;
       dispatch({ type: 'notification-add', payload: notification });
-      nativeNotify('social.native.pet', { text: data.notification.text });
+      nativeNotify('social.native.pet', { text: localizeServerMessage(data.notification.text) });
     };
     const handlePetNotifications = (data: any) => {
       const list = Array.isArray(data?.notifications) ? data.notifications : [];

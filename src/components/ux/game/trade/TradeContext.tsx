@@ -38,6 +38,7 @@ import type {
   TradeRequestNotice,
   TradeStatePayload
 } from './tradeTypes';
+import { localizeServerMessage } from '../../../../i18n/serverMessages';
 
 const MAX_TRADE_MESSAGES = 200;
 
@@ -192,7 +193,7 @@ export function TradeProvider({ children }: { children: ReactNode }) {
       setOutcome({
         tradeId: data?.tradeId ?? '',
         kind: 'cancelled',
-        message: String(data?.reason ?? translate('trade.outcomeCancelled', getActiveLanguage()))
+        message: localizeServerMessage(String(data?.reason ?? translate('trade.outcomeCancelled', getActiveLanguage())))
       });
     };
 
@@ -201,7 +202,7 @@ export function TradeProvider({ children }: { children: ReactNode }) {
       setOutcome({
         tradeId: data?.tradeId ?? '',
         kind: 'failed',
-        message: String(data?.message ?? translate('trade.outcomeFailed', getActiveLanguage()))
+        message: localizeServerMessage(String(data?.message ?? translate('trade.outcomeFailed', getActiveLanguage())))
       });
       setWindowOpen(true);
     };
@@ -209,7 +210,7 @@ export function TradeProvider({ children }: { children: ReactNode }) {
     const handleResult = (data: TradeActionResult) => {
       setPending(false);
       if (!data?.success && data?.message) {
-        setLastError(data.message);
+        setLastError(localizeServerMessage(data.message));
       } else if (data?.success) {
         setLastError(null);
       }

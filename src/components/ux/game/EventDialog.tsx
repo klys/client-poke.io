@@ -15,6 +15,7 @@ import {
 } from "../../game/camera";
 import { useCompactUx } from "../useCompactUx";
 import { useGameSettings } from "../../../settings/gameSettings";
+import { localizeServerMessage } from "../../../i18n/serverMessages";
 
 type EventStep =
   | { type: "text"; npcName: string; text: string; portraitSrc?: string; portraitPokemonId?: string }
@@ -444,7 +445,7 @@ export default function EventDialog() {
     return null;
   }
 
-  const bodyText = step && step.type !== "nameInput" ? cleanRmxpText(step.text ?? "", playerName) : "";
+  const bodyText = step && step.type !== "nameInput" ? cleanRmxpText(localizeServerMessage(step.text ?? ""), playerName) : "";
   const pokemonPortrait = step && step.type !== "nameInput" ? resolvePokemonPortrait(step.portraitPokemonId) : null;
   const portraitSrc = resolveServerAssetUrl(
     pokemonPortrait || (step && step.type !== "nameInput" ? step.portraitSrc : null) || ""
@@ -694,7 +695,7 @@ export default function EventDialog() {
                   lineHeight="1.35"
                   mb={compact ? 2 : 3}
                 >
-                  {cleanRmxpText(step.text ?? "", playerName)}
+                  {cleanRmxpText(localizeServerMessage(step.text ?? ""), playerName)}
                 </Text>
                 <Flex gap={2}>
                   <Input

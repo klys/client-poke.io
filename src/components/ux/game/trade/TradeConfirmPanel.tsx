@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import { resolveServerAssetUrl } from '../../../tilemap/serverAssets';
 import { useT } from '../../../../i18n';
 import type { TradeSideKey, TradeSnapshot, TradeWarning, TradeWarningCode } from './tradeTypes';
+import { localizeServerMessage } from '../../../../i18n/serverMessages';
 
 const WARNING_ICON: Record<TradeWarningCode, string> = {
   ONE_SIDED: '🎁',
@@ -267,7 +268,7 @@ export default function TradeConfirmPanel({
           <VStack align="stretch" spacing={0.5}>
             {warnings.map((warning, index) => (
               <Text key={`${warning.code}-${index}`} fontSize="xs" color="orange.100">
-                {WARNING_ICON[warning.code] ?? '⚠'} {warning.detail ?? t(`trade.warning.${warning.code}`)}
+                {WARNING_ICON[warning.code] ?? '⚠'} {warning.detail ? localizeServerMessage(warning.detail) : t(`trade.warning.${warning.code}`)}
               </Text>
             ))}
           </VStack>

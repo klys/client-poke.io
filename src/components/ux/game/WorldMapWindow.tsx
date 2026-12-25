@@ -32,6 +32,7 @@ import {
   getPlayableMapById,
 } from '../../game/playableMapRuntime';
 import TileMapSurface from '../../game/TileMapSurface';
+import { localizeServerMessage } from '../../../i18n/serverMessages';
 
 // Fly's localized names — the current skill catalog uses "Vuelo"; "volar"
 // covers parties saved before the catalog rename (the old hardcode only
@@ -252,7 +253,7 @@ const WorldMapWindow = ({ onRequestClose }: { onRequestClose?: () => void }) => 
     const handleFlyError = (data: { message?: string }) => {
       setFlyingTo(null);
       toast({
-        title: data?.message ?? t('map.flyFailed'),
+        title: data?.message ? localizeServerMessage(data.message) : t('map.flyFailed'),
         status: 'error',
         duration: 4000,
         position: 'top',

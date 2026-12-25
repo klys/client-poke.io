@@ -11,6 +11,7 @@ import { gameAudio, resolveGameAudioSrc } from "../gameAudio";
 import type { BattleInterfaceConfig } from "./battleInterfaceConfig";
 import { resolveSkillGfx, type ResolvedSkillGfx } from "./skillGfx";
 import { FALLBACK_ANIMATION_MS } from "./FallbackMoveAnimation";
+import { localizeServerMessage } from "../../../../i18n/serverMessages";
 
 export type BattleSpriteFx = "attack" | "hit" | "faint" | "enter" | "";
 
@@ -165,10 +166,11 @@ export function useBattleEventQueue({
   }, []);
 
   const showText = useCallback(
-    async (text: string | undefined, holdMs = 650) => {
-      if (!text) {
+    async (serverText: string | undefined, holdMs = 650) => {
+      if (!serverText) {
         return;
       }
+      const text = localizeServerMessage(serverText);
       update((previous) => ({ ...previous, message: text }));
       const typeMs = text.length * configRef.current.textSpeedMsPerChar;
       await wait(Math.min(2600, typeMs + holdMs));
@@ -455,7 +457,7 @@ export function useBattleEventQueue({
                 maxHp: event.statGains.hp.after
               }
             },
-            message: event.text ?? previous.message
+            message: event.text ? localizeServerMessage(event.text) : previous.message
           }));
 
           if (event.sideId === selfSideRef.current) {

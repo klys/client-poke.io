@@ -7,6 +7,8 @@
  *
  * Item ids in the inventory are opaque; we resolve each one to its Essentials
  * internal id (and heal amount) through the cached `items` designer section.
+ * That section is designer-only, so regular players never have it: for them the
+ * internal id comes from the item id itself (`item-superrepel` -> SUPERREPEL).
  */
 import { readStoredDesignerSectionPayload } from "../../designer/designerCache";
 import type { InventoryItem } from "../../../context/authContext";
@@ -85,6 +87,11 @@ function readItemCatalogIndex(): Map<string, CatalogEntry> {
   return index;
 }
 
+/** Essentials internal id for a bag item, with or without a cached catalog. */
+function resolveEssentialsId(itemId: string, entry?: CatalogEntry): string {
+  return entry?.essentialsId || itemId.replace(/^item-/i, "").trim().toUpperCase();
+}
+
 const NOT_USABLE: ItemUsage = { target: "none", usable: false };
 
 function classifyByEssentialsId(essentialsId: string, healHp: number, category: string): ItemUsage {
@@ -148,7 +155,7 @@ export function bestFishingRodTier(inventory: InventoryItem[]): FishingRodTier |
     if ((item.quantity ?? 0) <= 0) {
       continue;
     }
-    const essentialsId = (index.get(item.id)?.essentialsId ?? "").toUpperCase();
+    const essentialsId = resolveEssentialsId(item.id, index.get(item.id));
     const tier = FISHING_ROD_TIERS[essentialsId];
     if (tier && (best === null || order[tier] > order[best])) {
       best = tier;
@@ -173,12 +180,9 @@ export function classifyInventoryItem(item: InventoryItem): ItemUsage {
     return { target: "none", usable: true };
   }
   const entry = readItemCatalogIndex().get(item.id);
-  if (!entry) {
-    // No catalog match: only medicine-style pockets are usable, target a Venomon.
-    if (item.category === "usable" || item.category === "berries") {
-      return { target: "pokemon", usable: true };
-    }
-    return NOT_USABLE;
-  }
-  return classifyByEssentialsId(entry.essentialsId, entry.healHp, item.category);
+  return classifyByEssentialsId(
+    resolveEssentialsId(item.id, entry),
+    entry?.healHp ?? 0,
+    item.category
+  );
 }

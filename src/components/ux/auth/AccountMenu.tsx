@@ -103,6 +103,7 @@ import PrivateChatWindow from '../game/social/PrivateChatWindow';
 import NotificationsBell from '../game/social/NotificationsBell';
 import { useSocial } from '../game/social/SocialContext';
 import { ChatSettingsSection } from './GameSettingsSections';
+import { localizeServerMessage } from '../../../i18n/serverMessages';
 
 type WindowKey = 'account' | 'characters' | 'settings' | 'bag' | 'pokemons' | 'map' | 'trainerCard' | 'battleHistory' | 'friends' | 'tradeHistory';
 type PokemonStatsWindowId = `pokemonStats:${string}`;
@@ -1108,6 +1109,7 @@ function ItemTargetCard({
   iconSrc: string;
   onSelect: () => void;
 }) {
+  const t = useT();
   const fainted = pokemon.hp <= 0;
   const hpRatio = pokemon.maxHp > 0 ? pokemon.hp / pokemon.maxHp : 0;
   const hpColor = fainted ? 'red' : hpRatio > 0.5 ? 'green' : hpRatio > 0.2 ? 'yellow' : 'red';
@@ -1156,7 +1158,7 @@ function ItemTargetCard({
               flex={1}
             />
             <Text fontSize="xs" color="gray.300" whiteSpace="nowrap">
-              {fainted ? 'Fainted' : `${pokemon.hp}/${pokemon.maxHp}`}
+              {fainted ? t('bag.fainted') : `${pokemon.hp}/${pokemon.maxHp}`}
             </Text>
           </HStack>
         </Box>
@@ -1181,6 +1183,7 @@ function ItemTargetModal({
   onSelect: (targetPokemonId: string, targetMoveName?: string) => void;
   onCancel: () => void;
 }) {
+  const t = useT();
   const [selectedPokemonId, setSelectedPokemonId] = useState<string | null>(null);
   // Eggs can't be healed, fed, or have items used on them — hide them here.
   const targetableParty = party.filter((pokemon) => !pokemon.isEgg);
@@ -1209,17 +1212,17 @@ function ItemTargetModal({
       >
         <ModalHeader>
           {needsMove && selectedPokemon
-            ? `Restore which move? — ${getPokemonDisplayName(selectedPokemon)}`
-            : `Use ${item.name} on…`}
+            ? t('bag.chooseMove', { name: getPokemonDisplayName(selectedPokemon) })
+            : t('bag.useOn', { name: item.name })}
         </ModalHeader>
         <ModalCloseButton />
         <ModalBody>
           {targetableParty.length === 0 ? (
-            <Text color="gray.300">You have no Venomon in your party.</Text>
+            <Text color="gray.300">{t('bag.noParty')}</Text>
           ) : needsMove && selectedPokemon ? (
             <VStack align="stretch" spacing={2}>
               {(selectedPokemon.moves ?? []).length === 0 ? (
-                <Text color="gray.300">This Venomon knows no moves.</Text>
+                <Text color="gray.300">{t('bag.noMoves')}</Text>
               ) : (
                 (selectedPokemon.moves ?? []).map((move) => {
                   const pp = selectedPokemon.movePp?.[move];
@@ -1256,11 +1259,11 @@ function ItemTargetModal({
         <ModalFooter>
           {needsMove && selectedPokemon ? (
             <Button variant="ghost" mr="auto" onClick={() => setSelectedPokemonId(null)}>
-              Back
+              {t('battle.back')}
             </Button>
           ) : null}
           <Button variant="outline" borderColor="whiteAlpha.400" onClick={onCancel}>
-            Cancel
+            {t('bag.cancel')}
           </Button>
         </ModalFooter>
       </ModalContent>
@@ -1313,7 +1316,7 @@ function BagWindow({ onOpenWorldMap, onRequestClose }: { onOpenWorldMap: () => v
 
   const requireParty = () => {
     if (party.length === 0) {
-      toast({ status: 'warning', title: 'You have no Venomon in your party.', position: 'top' });
+      toast({ status: 'warning', title: t('bag.noParty'), position: 'top' });
       return false;
     }
     return true;
@@ -1323,7 +1326,7 @@ function BagWindow({ onOpenWorldMap, onRequestClose }: { onOpenWorldMap: () => v
     const usage = classifyInventoryItem(item);
 
     if (!usage.usable) {
-      toast({ status: 'info', title: `${item.name} can't be used right now.`, position: 'top' });
+      toast({ status: 'info', title: t('bag.cantUse', { name: item.name }), position: 'top' });
       return;
     }
 
@@ -1396,7 +1399,7 @@ function BagWindow({ onOpenWorldMap, onRequestClose }: { onOpenWorldMap: () => v
   };
 
   const handleThrowAway = (item: InventoryItem) => {
-    const quantityText = window.prompt(`How many ${item.name} do you want to throw away?`, '1');
+    const quantityText = window.prompt(t('bag.throwAwayPrompt', { name: item.name }), '1');
     const quantity = quantityText ? Number.parseInt(quantityText, 10) : Number.NaN;
 
     if (!Number.isFinite(quantity) || quantity <= 0) {
@@ -1576,7 +1579,7 @@ function BattleHistoryCard({ entry }: { entry: BattleHistoryEntry }) {
     <Box bg="whiteAlpha.100" border="1px solid rgba(255,255,255,0.12)" p={3} borderRadius="8px">
       <HStack justify="space-between" align="start">
         <Box minW={0}>
-          <Text fontWeight="800" noOfLines={1}>{entry.result}</Text>
+          <Text fontWeight="800" noOfLines={1}>{localizeServerMessage(entry.result)}</Text>
           <Text color="gray.300" fontSize="sm" noOfLines={1}>Opponent: {entry.opponentName}</Text>
         </Box>
         <Badge colorScheme={entry.kind === 'trainer' ? 'red' : 'green'}>{entry.kind}</Badge>

@@ -24,6 +24,7 @@ import { AppContext } from "../../context/appContext";
 import { isFishableWaterCell } from "./fishing";
 import { MenuChoiceButton, RetroPanel } from "../ux/game/NpcInteractions";
 import type { PlayableMapTileMapProfile } from "../tilemap/tileMapTypes";
+import { localizeServerMessage } from "../../i18n/serverMessages";
 
 const MIN_CAST_MS = 1300; // keep the bobber up at least this long for feel
 const RESULT_LINGER_MS = 1900; // how long the outcome text stays on screen
@@ -342,7 +343,7 @@ const WaterInteractionController = ({
           return;
         }
         setSession((prev) =>
-          prev ? { ...prev, phase: "result", status: data.status, message: data.message } : prev
+          prev ? { ...prev, phase: "result", status: data.status, message: localizeServerMessage(data.message) } : prev
         );
         const clearId = window.setTimeout(() => setSession(null), RESULT_LINGER_MS);
         timersRef.current.push(clearId);
