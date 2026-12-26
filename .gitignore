@@ -29,3 +29,18 @@ public/config.json
 contracts.json
 blueprint
 prompt
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*deploy_key*
+password.txt
+production.txt
+*service-account*.json
